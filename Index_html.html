@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F Graphics — Portfolio Maker</title>
+<style>
+:root{--gold:#c6a15b;--ink:#171717;--paper:#f4f1e9}
+*{box-sizing:border-box}body{margin:0;background:#e9e7e1;color:#222;font:15px/1.5 Arial,sans-serif}
+header{background:#171717;color:#fff;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
+.brand{font-size:22px;font-weight:800;letter-spacing:2px}.brand span{color:var(--gold)}header small{color:#ccc}
+main{max-width:1200px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:360px 1fr;gap:22px}
+.panel,.preview-wrap{background:#fff;border-radius:14px;box-shadow:0 8px 30px #00000010;overflow:hidden}
+.panel{padding:22px;height:max-content}.panel h2{margin:0 0 4px;font-size:20px}.sub{color:#777;font-size:12px;margin-bottom:18px}
+label{display:block;font-size:12px;font-weight:700;margin:13px 0 5px;color:#444}
+input,textarea,select{width:100%;padding:10px 11px;border:1px solid #ddd;border-radius:8px;font:14px Arial;background:#fff}
+textarea{min-height:74px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}
+.primary{background:var(--gold);color:#171717;width:100%;margin-top:16px}.secondary{background:#222;color:#fff}
+.preview-wrap{padding:18px;background:#d9d6ce}.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.toolbar strong{font-size:13px}.toolbar button{font-size:12px}
+#portfolio{background:#fff;min-height:760px;max-width:850px;margin:auto;box-shadow:0 4px 20px #0002}
+.hero{background:#171717;color:#fff;padding:54px 8% 46px;border-bottom:5px solid var(--gold)}
+.kicker{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}.hero h1{font-size:42px;line-height:1.05;margin:15px 0 8px}.role{color:#d5c7a9;font-size:15px;letter-spacing:1px}.hero p{color:#ddd;max-width:600px}
+.content{padding:35px 8%}.section{margin-bottom:30px}.section h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #ddd;padding-bottom:9px;margin:0 0 13px}.section h2:after{content:"";display:block;width:48px;border-bottom:3px solid var(--gold);margin-top:8px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#f3efe5;border:1px solid #e5d7b8;padding:6px 10px;border-radius:20px;font-size:12px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.project{border:1px solid #e5e1d8;border-radius:8px;overflow:hidden;break-inside:avoid}.project img{width:100%;height:145px;object-fit:cover;background:#eee;display:block}.project .placeholder{height:145px;background:linear-gradient(135deg,#252525,#6e5a36);display:grid;place-items:center;color:#e6ca8d;font-size:12px;letter-spacing:2px}.project div:last-child{padding:10px}.project b{font-size:13px}.project p{font-size:11px;color:#777;margin:4px 0}
+.contact{background:#f4f1e9;padding:16px;border-left:3px solid var(--gold);font-size:13px;overflow-wrap:anywhere}.footer{background:#171717;color:#aaa;padding:16px 8%;font-size:10px;letter-spacing:2px}
+#photos{font-size:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}.hero h1{font-size:34px}}
+@media print{body{background:#fff}.no-print,header,main>.panel,.toolbar{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.preview-wrap{padding:0;background:#fff;box-shadow:none}#portfolio{box-shadow:none;max-width:none;min-height:0}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}.chip,.contact,.project .placeholder{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4;margin:12mm}}
+</style></head>
+<body>
+<header><div><div class="brand">F <span>GRAPHICS</span></div><small>DESIGN STUDIO · PORTFOLIO MAKER</small></div><small>ENGLISH + اردو</small></header>
+<main>
+<aside class="panel">
+<h2>Build your portfolio</h2><div class="sub">Fill in your details — preview updates automatically. / اپنی معلومات درج کریں۔</div>
+<label>Name / نام</label><input id="name" value="Your Name" placeholder="Your full name">
+<label>Professional title / پیشہ</label><input id="role" value="Graphic Designer" placeholder="Graphic Designer">
+<label>About me / میرے بارے میں</label><textarea id="about" placeholder="Write a short introduction...">I create thoughtful visual identities and engaging designs that help brands communicate clearly.</textarea>
+<label>Skills / مہارتیں</label><input id="skills" value="Logo Design, Branding, Photoshop, Illustrator, Social Media Design">
+<label>Projects / پروجیکٹس</label>
+<div class="two"><input id="p1" value="Brand Identity" placeholder="Project 1"><input id="p2" value="Social Media Design" placeholder="Project 2"></div>
+<div class="two"><input id="p3" value="Logo Design" placeholder="Project 3"><input id="p4" value="Photo Editing" placeholder="Project 4"></div>
+<label>Upload project images / ڈیزائن اپ لوڈ کریں</label><input id="photos" type="file" accept="image/*" multiple>
+<label>Email / ای میل</label><input id="email" value="your@email.com" placeholder="Email address">
+<label>WhatsApp / واٹس ایپ</label><input id="phone" value="+92 3XX XXXXXXX" placeholder="Phone / WhatsApp">
+<label>Location / مقام</label><input id="location" value="Pakistan" placeholder="City, Country">
+<button class="primary" onclick="window.print()">Export PDF / PDF بنائیں</button>
+<div class="sub" style="margin-top:9px">In the print window, choose “Save as PDF”. / پرنٹ ونڈو میں Save as PDF منتخب کریں۔</div>
+</aside>
+<section class="preview-wrap">
+<div class="toolbar"><strong>LIVE PREVIEW / فوری جھلک</strong><button class="secondary" onclick="window.print()">Download PDF</button></div>
+<article id="portfolio">
+<div class="hero"><div class="kicker">CREATIVE PORTFOLIO · تخلیقی پورٹ فولیو</div><h1 id="vname">Your Name</h1><div class="role" id="vrole">GRAPHIC DESIGNER</div><p id="vabout"></p></div>
+<div class="content">
+<section class="section"><h2>About Me / میرے بارے میں</h2><p id="vabout2"></p></section>
+<section class="section"><h2>Skills / مہارتیں</h2><div class="skills" id="vskills"></div></section>
+<section class="section"><h2>Selected Projects / منتخب کام</h2><div class="projects" id="vprojects"></div></section>
+<section class="section"><h2>Contact / رابطہ</h2><div class="contact"><div id="vemail"></div><div id="vphone"></div><div id="vlocation"></div></div></section>
+</div><div class="footer">F GRAPHICS — DESIGN STUDIO · CREATIVITY WITH PURPOSE</div>
+</article></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['name','role','about','skills','p1','p2','p3','p4','email','phone','location'];
+function update(){
+$('vname').textContent=$('name').value||'Your Name';
+$('vrole').textContent=($('role').value||'Graphic Designer').toUpperCase();
+$('vabout').textContent=$('about').value;
+$('vabout2').textContent=$('about').value;
+$('vskills').innerHTML='';
+$('skills').value.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>{let e=document.createElement('span');e.className='chip';e.textContent=s;$('vskills').appendChild(e)});
+$('vprojects').innerHTML='';
+['p1','p2','p3','p4'].forEach((id,i)=>{let title=$(id).value.trim();if(!title)return;let card=document.createElement('div');card.className='project';let img=window.projectImages?.[i];card.innerHTML=(img?'<img src="'+img+'">':'<div class="placeholder">F GRAPHICS</div>')+'<div><b></b><p>Selected creative work / تخلیقی کام</p></div>';card.querySelector('b').textContent=title;$('vprojects').appendChild(card)});
+$('vemail').textContent='Email: '+$('email').value;
+$('vphone').textContent='WhatsApp: '+$('phone').value;
+$('vlocation').textContent='Location: '+$('location').value;
+}
+fields.forEach(id=>$(id).addEventListener('input',update));
+$('photos').addEventListener('change',e=>{window.projectImages=[];[...e.target.files].slice(0,4).forEach(f=>{let u=URL.createObjectURL(f);window.projectImages.push(u)});update()});
+update();
+</script></body></html>
