@@ -3,226 +3,313 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F Graphics — Portfolio Maker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F Graphics — Design Studio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-:root{--gold:#c6a15b;--ink:#171717;--paper:#f4f1e9}
+:root{--gold:#c6a15b;--dark:#151515;--bg:#eeeeef}
 *{box-sizing:border-box}
-body{margin:0;background:#e9e7e1;color:#222;font:15px/1.5 Arial,sans-serif}
-header{background:#171717;color:#fff;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
-.brand{font-size:22px;font-weight:800;letter-spacing:2px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#222}
+header{height:68px;background:#151515;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:3px solid var(--gold)}
+.brand{font-size:21px;font-weight:900;letter-spacing:2px}
 .brand span{color:var(--gold)}
-header small{color:#ccc}
-main{max-width:1200px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:360px 1fr;gap:22px}
-.panel,.preview-wrap{background:#fff;border-radius:14px;box-shadow:0 8px 30px #00000010;overflow:hidden}
-.panel{padding:22px;height:max-content}
-.panel h2{margin:0 0 4px;font-size:20px}
-.sub{color:#777;font-size:12px;margin-bottom:18px}
-label{display:block;font-size:12px;font-weight:700;margin:13px 0 5px;color:#444}
-input,textarea{width:100%;padding:10px 11px;border:1px solid #ddd;border-radius:8px;font:14px Arial;background:#fff}
-textarea{min-height:74px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}
-.primary{background:var(--gold);color:#171717;width:100%;margin-top:16px}
-.secondary{background:#222;color:#fff}
-.preview-wrap{padding:18px;background:#d9d6ce}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
-.toolbar strong{font-size:13px}
-.toolbar button{font-size:12px}
-#portfolio{background:#fff;min-height:760px;max-width:850px;margin:auto;box-shadow:0 4px 20px #0002}
-.hero{background:#171717;color:#fff;padding:54px 8% 46px;border-bottom:5px solid var(--gold)}
-.kicker{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
-.hero h1{font-size:42px;line-height:1.05;margin:15px 0 8px}
-.role{color:#d5c7a9;font-size:15px;letter-spacing:1px}
-.hero p{color:#ddd;max-width:600px}
-.content{padding:35px 8%}
-.section{margin-bottom:30px}
-.section h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #ddd;padding-bottom:9px;margin:0 0 13px}
-.section h2:after{content:"";display:block;width:48px;border-bottom:3px solid var(--gold);margin-top:8px}
-.skills{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:#f3efe5;border:1px solid #e5d7b8;padding:6px 10px;border-radius:20px;font-size:12px}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.project{border:1px solid #e5e1d8;border-radius:8px;overflow:hidden;break-inside:avoid}
-.project img{width:100%;height:145px;object-fit:cover;background:#eee;display:block}
-.project .placeholder{height:145px;background:linear-gradient(135deg,#252525,#6e5a36);display:grid;place-items:center;color:#e6ca8d;font-size:12px;letter-spacing:2px}
-.project div:last-child{padding:10px}
-.project b{font-size:13px}
-.project p{font-size:11px;color:#777;margin:4px 0}
-.contact{background:#f4f1e9;padding:16px;border-left:3px solid var(--gold);font-size:13px;overflow-wrap:anywhere}
-.footer{background:#171717;color:#aaa;padding:16px 8%;font-size:10px;letter-spacing:2px}
-#photos{font-size:12px}
-@media(max-width:850px){main{grid-template-columns:1fr}.hero h1{font-size:34px}}
-@media print{
-body{background:#fff}
-.no-print,header,main>.panel,.toolbar{display:none!important}
-main{display:block;margin:0;padding:0;max-width:none}
-.preview-wrap{padding:0;background:#fff;box-shadow:none}
-#portfolio{box-shadow:none;max-width:none;min-height:0}
-.hero,.footer,.chip,.contact,.project .placeholder{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-@page{size:A4;margin:12mm}
-}
+header small{color:#bbb}
+nav{display:flex;gap:8px;background:#222;padding:10px 20px}
+nav button{background:transparent;color:#ddd}
+nav button.active{background:var(--gold);color:#111}
+button{border:0;padding:10px 14px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.92)}
+.primary{background:var(--gold);color:#171717}
+.dark{background:#222;color:white}
+.light{background:#eee;color:#222}
+.app{display:grid;grid-template-columns:255px minmax(300px,1fr) 255px;gap:15px;padding:16px;max-width:1600px;margin:auto}
+.panel{background:white;border-radius:12px;padding:16px;box-shadow:0 3px 15px #0000000c;height:max-content}
+.panel h3{margin:0 0 12px;font-size:15px}
+.panel p,.hint{font-size:11px;color:#777;line-height:1.5}
+.templates{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.template{padding:7px;background:#f3f3f3;border:1px solid #ddd;border-radius:8px;text-align:center}
+.template .thumb{height:83px;border-radius:5px;margin-bottom:6px;display:grid;place-items:center;color:#d6b36b;font-weight:bold;font-size:11px;letter-spacing:1px}
+.template b{font-size:11px}
+.blackgold{background:linear-gradient(135deg,#111,#4c3a1e)}
+.goldwhite{background:linear-gradient(135deg,#eee4cc,#fff)}
+.modern{background:linear-gradient(135deg,#27313d,#718398)}
+.pink{background:linear-gradient(135deg,#482b43,#c887a8)}
+label{display:block;font-size:11px;font-weight:bold;margin:13px 0 5px;color:#555}
+input,textarea,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:7px;background:white;font:13px Arial}
+input[type=color]{height:38px;padding:3px}
+input[type=file]{font-size:11px}
+textarea{resize:vertical;min-height:65px}
+.toolbtn{width:100%;text-align:left;background:#f3f3f3;margin:4px 0;color:#222}
+.workspace{background:#d8d8d8;border-radius:12px;padding:18px;min-width:0}
+.worktop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.worktop strong{font-size:13px}
+.canvas-area{width:100%;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px}
+#designCanvas{width:540px;height:540px;position:relative;flex:none;background:#111;overflow:hidden;box-shadow:0 5px 25px #0004;transform-origin:top center}
+.design-element{position:absolute;cursor:move;user-select:none;touch-action:none;white-space:pre-wrap;min-width:20px;min-height:15px}
+.design-element.selected{outline:2px solid #3986ff;outline-offset:3px}
+.design-element img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.element-text{padding:3px;line-height:1.15}
+.rightpanel input,.rightpanel select{margin-bottom:2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.status{font-size:11px;color:#777;margin-top:12px}
+.section{display:none}
+.section.active{display:block}
+.portfolio-layout{max-width:1100px;margin:20px auto;padding:18px;display:grid;grid-template-columns:300px 1fr;gap:15px}
+.portfolio-preview{background:white;min-height:650px;box-shadow:0 3px 20px #0002}
+.p-hero{background:#171717;color:white;padding:45px;border-bottom:5px solid var(--gold)}
+.p-hero h1{font-size:35px;margin:15px 0}
+.p-content{padding:30px 45px}
+.p-content h3{border-bottom:2px solid var(--gold);padding-bottom:8px}
+.p-skills{display:flex;flex-wrap:wrap;gap:8px}
+.p-skills span{background:#f2ead9;padding:7px 12px;border-radius:20px;font-size:12px}
+.p-projects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-projects div{background:#eee;padding:18px;min-height:90px}
+footer{text-align:center;padding:20px;color:#888;font-size:11px}
+@media(max-width:1000px){.app{grid-template-columns:220px 1fr}.rightpanel{grid-column:1/-1}.rightpanel .properties{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(max-width:650px){header{padding:0 12px}.app{grid-template-columns:1fr;padding:8px}.workspace{order:0}.panel{order:1}.rightpanel{order:2}.portfolio-layout{grid-template-columns:1fr;padding:8px}.p-hero,.p-content{padding:25px}}
+@media print{body *{visibility:hidden!important}#designCanvas,#designCanvas *{visibility:visible!important}#designCanvas{position:absolute;left:0;top:0;width:100vw;height:100vw;transform:none!important;box-shadow:none}}
 </style>
 </head>
 <body>
-
 <header>
-<div>
-<div class="brand">F <span>GRAPHICS</span></div>
-<small>DESIGN STUDIO · PORTFOLIO MAKER</small>
-</div>
-<small>PROFESSIONAL PORTFOLIO BUILDER</small>
+<div><div class="brand">F <span>GRAPHICS</span></div><small>DESIGN STUDIO · PROFESSIONAL EDITION</small></div>
+<small>CREATIVE TOOLS</small>
 </header>
+<nav>
+<button class="active" id="studioTab" onclick="showSection('studio')">Design Studio</button>
+<button id="portfolioTab" onclick="showSection('portfolio')">Portfolio Maker</button>
+</nav>
 
-<main>
+<section id="studio" class="section active">
+<div class="app">
 <aside class="panel">
-<h2>Build Your Portfolio</h2>
-<div class="sub">Fill in your details. Your portfolio preview updates automatically.</div>
-
-<label>Full Name</label>
-<input id="name" value="Your Name" placeholder="Your full name">
-
-<label>Professional Title</label>
-<input id="role" value="Graphic Designer" placeholder="Graphic Designer">
-
-<label>About Me</label>
-<textarea id="about" placeholder="Write a short introduction...">I create thoughtful visual identities and engaging designs that help brands communicate clearly.</textarea>
-
-<label>Skills (Separate with commas)</label>
-<input id="skills" value="Logo Design, Branding, Photoshop, Illustrator, Social Media Design">
-
-<label>Projects</label>
-<div class="two">
-<input id="p1" value="Brand Identity" placeholder="Project 1">
-<input id="p2" value="Social Media Design" placeholder="Project 2">
+<h3>Design Templates</h3>
+<p>Choose a template to start creating.</p>
+<div class="templates">
+<button class="template" onclick="useTemplate('blackgold')"><div class="thumb blackgold">LUXURY</div><b>Luxury Gold</b></button>
+<button class="template" onclick="useTemplate('goldwhite')"><div class="thumb goldwhite">STUDIO</div><b>Minimal</b></button>
+<button class="template" onclick="useTemplate('modern')"><div class="thumb modern">CREATIVE</div><b>Modern</b></button>
+<button class="template" onclick="useTemplate('pink')"><div class="thumb pink">SPECIAL</div><b>Elegant</b></button>
 </div>
-<div class="two">
-<input id="p3" value="Logo Design" placeholder="Project 3">
-<input id="p4" value="Photo Editing" placeholder="Project 4">
-</div>
-
-<label>Upload Project Images</label>
-<input id="photos" type="file" accept="image/*" multiple>
-
-<label>Email Address</label>
-<input id="email" value="your@email.com" placeholder="Email address">
-
-<label>WhatsApp Number</label>
-<input id="phone" value="+92 3XX XXXXXXX" placeholder="Phone / WhatsApp">
-
-<label>Location</label>
-<input id="location" value="Pakistan" placeholder="City, Country">
-
-<button class="primary" onclick="window.print()">Export Portfolio as PDF</button>
-<div class="sub" style="margin-top:9px">In the print window, choose "Save as PDF".</div>
+<hr style="border:0;border-top:1px solid #eee;margin:17px 0">
+<h3>Add Elements</h3>
+<button class="toolbtn" onclick="addText()">＋ Add Heading</button>
+<button class="toolbtn" onclick="addSubtitle()">＋ Add Subtitle</button>
+<button class="toolbtn" onclick="$('imageUpload').click()">＋ Add Image</button>
+<input type="file" id="imageUpload" accept="image/*" hidden onchange="addImage(event)">
+<button class="toolbtn" onclick="addText()">＋ Add Text</button>
+<p class="hint">Select an element on the canvas to edit or move it. Drag elements with your mouse.</p>
 </aside>
 
-<section class="preview-wrap">
-<div class="toolbar">
-<strong>LIVE PORTFOLIO PREVIEW</strong>
-<button class="secondary" onclick="window.print()">Download PDF</button>
+<main class="workspace">
+<div class="worktop">
+<strong>DESIGN CANVAS · 1080 × 1080</strong>
+<div>
+<button class="light" onclick="clearCanvas()">Clear</button>
+<button class="primary" onclick="downloadPNG()">Download PNG</button>
 </div>
-
-<article id="portfolio">
-<div class="hero">
-<div class="kicker">CREATIVE PORTFOLIO</div>
-<h1 id="vname">Your Name</h1>
-<div class="role" id="vrole">GRAPHIC DESIGNER</div>
-<p id="vabout"></p>
 </div>
-
-<div class="content">
-<section class="section">
-<h2>About Me</h2>
-<p id="vabout2"></p>
-</section>
-
-<section class="section">
-<h2>Skills</h2>
-<div class="skills" id="vskills"></div>
-</section>
-
-<section class="section">
-<h2>Selected Projects</h2>
-<div class="projects" id="vprojects"></div>
-</section>
-
-<section class="section">
-<h2>Contact</h2>
-<div class="contact">
-<div id="vemail"></div>
-<div id="vphone"></div>
-<div id="vlocation"></div>
+<div class="canvas-area">
+<div id="designCanvas"></div>
 </div>
-</section>
+<div class="worktop">
+<span class="hint">Tip: Select an element and drag it to reposition.</span>
+<button class="dark" onclick="window.print()">Export PDF</button>
 </div>
-
-<div class="footer">F GRAPHICS — DESIGN STUDIO · CREATIVITY WITH PURPOSE</div>
-</article>
-</section>
 </main>
+
+<aside class="panel rightpanel">
+<h3>Element Properties</h3>
+<div class="properties">
+<label>Text Content</label>
+<textarea id="propText" placeholder="Select a text element" oninput="changeText()"></textarea>
+<label>Font Family</label>
+<select id="propFont" onchange="changeStyle('fontFamily',this.value)">
+<option>Arial</option><option>Georgia</option><option>Verdana</option><option>Tahoma</option><option>Times New Roman</option>
+</select>
+<label>Font Size</label>
+<input id="propSize" type="number" min="8" max="200" value="40" onchange="changeStyle('fontSize',this.value+'px')">
+<label>Text Color</label>
+<input id="propColor" type="color" value="#ffffff" oninput="changeStyle('color',this.value)">
+<label>Background Color</label>
+<input id="bgColor" type="color" value="#111111" onchange="changeBackground(this.value)">
+<label>Element Width</label>
+<input id="propWidth" type="number" min="20" max="1080" value="300" onchange="changeSize('width',this.value)">
+<label>Element Height</label>
+<input id="propHeight" type="number" min="15" max="1080" value="80" onchange="changeSize('height',this.value)">
+</div>
+<div class="actions">
+<button class="light" onclick="bringForward()">Bring Forward</button>
+<button class="light" onclick="sendBackward()">Send Back</button>
+<button class="light" onclick="duplicateElement()">Duplicate</button>
+<button class="dark" onclick="deleteElement()">Delete</button>
+</div>
+<div class="status" id="status">No element selected.</div>
+</aside>
+</div>
+</section>
+
+<section id="portfolio" class="section">
+<div class="portfolio-layout">
+<aside class="panel">
+<h3>Portfolio Details</h3>
+<label>Full Name</label><input id="pName" value="Your Name" oninput="updatePortfolio()">
+<label>Professional Title</label><input id="pRole" value="Graphic Designer" oninput="updatePortfolio()">
+<label>About Me</label><textarea id="pAbout" oninput="updatePortfolio()">I create thoughtful visual identities and engaging designs that help brands communicate clearly.</textarea>
+<label>Skills</label><input id="pSkills" value="Logo Design, Branding, Photoshop, Illustrator" oninput="updatePortfolio()">
+<label>Project Names</label><textarea id="pProjects" oninput="updatePortfolio()">Brand Identity
+Social Media Design
+Logo Design
+Photo Editing</textarea>
+<label>Email</label><input id="pEmail" value="your@email.com" oninput="updatePortfolio()">
+<label>WhatsApp</label><input id="pPhone" value="+92 3XX XXXXXXX" oninput="updatePortfolio()">
+<label>Location</label><input id="pLocation" value="Pakistan" oninput="updatePortfolio()">
+<button class="primary" style="width:100%;margin-top:15px" onclick="window.print()">Export Portfolio PDF</button>
+</aside>
+<article class="portfolio-preview" id="portfolioPreview">
+<div class="p-hero"><div style="color:#c6a15b;letter-spacing:3px;font-size:11px">CREATIVE PORTFOLIO</div><h1 id="pvName">Your Name</h1><div id="pvRole">GRAPHIC DESIGNER</div><p id="pvAbout"></p></div>
+<div class="p-content">
+<h3>ABOUT ME</h3><p id="pvAbout2"></p>
+<h3>SKILLS</h3><div class="p-skills" id="pvSkills"></div>
+<h3>SELECTED PROJECTS</h3><div class="p-projects" id="pvProjects"></div>
+<h3>CONTACT</h3><p id="pvContact"></p>
+</div>
+</article>
+</div>
+</section>
+<footer>F GRAPHICS — DESIGN STUDIO · CREATIVITY WITH PURPOSE</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-const fields=['name','role','about','skills','p1','p2','p3','p4','email','phone','location'];
+let selected=null;
+let elementCount=0;
 
-function update(){
-$('vname').textContent=$('name').value||'Your Name';
-$('vrole').textContent=($('role').value||'Graphic Designer').toUpperCase();
-$('vabout').textContent=$('about').value;
-$('vabout2').textContent=$('about').value;
-
-$('vskills').innerHTML='';
-$('skills').value.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>{
-let e=document.createElement('span');
-e.className='chip';
-e.textContent=s;
-$('vskills').appendChild(e);
-});
-
-$('vprojects').innerHTML='';
-['p1','p2','p3','p4'].forEach((id,i)=>{
-let title=$(id).value.trim();
-if(!title)return;
-let card=document.createElement('div');
-card.className='project';
-let img=window.projectImages?.[i];
-if(img){
-let image=document.createElement('img');
-image.src=img;
-card.appendChild(image);
-}else{
-let placeholder=document.createElement('div');
-placeholder.className='placeholder';
-placeholder.textContent='F GRAPHICS';
-card.appendChild(placeholder);
-}
-let details=document.createElement('div');
-let heading=document.createElement('b');
-heading.textContent=title;
-let description=document.createElement('p');
-description.textContent='Selected creative work';
-details.append(heading,description);
-card.appendChild(details);
-$('vprojects').appendChild(card);
-});
-
-$('vemail').textContent='Email: '+$('email').value;
-$('vphone').textContent='WhatsApp: '+$('phone').value;
-$('vlocation').textContent='Location: '+$('location').value;
+function showSection(name){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+$(name).classList.add('active');
+$('studioTab').classList.toggle('active',name==='studio');
+$('portfolioTab').classList.toggle('active',name==='portfolio');
 }
 
-fields.forEach(id=>$(id).addEventListener('input',update));
-
-$('photos').addEventListener('change',e=>{
-window.projectImages=[];
-[...e.target.files].slice(0,4).forEach(f=>{
-let u=URL.createObjectURL(f);
-window.projectImages.push(u);
+function selectElement(el){
+if(selected)selected.classList.remove('selected');
+selected=el;
+if(!el){$('status').textContent='No element selected.';return}
+el.classList.add('selected');
+const isText=el.dataset.kind==='text';
+$('propText').disabled=!isText;
+$('propText').value=isText?el.textContent:'';
+$('propFont').value=el.style.fontFamily.replaceAll('"','')||'Arial';
+$('propSize').value=parseInt(el.style.fontSize)||40;
+$('propColor').value=rgbToHex(el.style.color)||'#ffffff';
+$('propWidth').value=parseInt(el.style.width)||300;
+$('propHeight').value=parseInt(el.style.height)||80;
+$('status').textContent=isText?'Text element selected.':'Image element selected.';
+}
+function rgbToHex(color){
+if(!color)return null;
+let m=color.match(/\d+/g);if(!m||m.length<3)return null;
+return '#'+m.slice(0,3).map(x=>Number(x).toString(16).padStart(2,'0')).join('');
+}
+function makeText(text,size,color,left,top){
+let el=document.createElement('div');
+el.className='design-element element-text';
+el.dataset.kind='text';
+el.textContent=text;
+el.style.cssText=`left:${left}px;top:${top}px;font-size:${size}px;color:${color};font-weight:700;font-family:Arial;width:420px;`;
+$('designCanvas').appendChild(el);
+enableDrag(el);selectElement(el);elementCount++;
+return el;
+}
+function addText(){makeText('Your Heading',52,'#ffffff',55,100)}
+function addSubtitle(){makeText('Add your message here',25,'#d8b66e',55,220)}
+function addImage(event){
+let file=event.target.files[0];if(!file)return;
+let url=URL.createObjectURL(file);
+let el=document.createElement('div');
+el.className='design-element';
+el.dataset.kind='image';
+el.style.cssText='left:100px;top:330px;width:300px;height:190px;';
+let img=document.createElement('img');img.src=url;el.appendChild(img);
+$('designCanvas').appendChild(el);enableDrag(el);selectElement(el);
+event.target.value='';
+}
+function enableDrag(el){
+let startX,startY,origX,origY;
+el.addEventListener('pointerdown',e=>{
+e.preventDefault();selectElement(el);
+startX=e.clientX;startY=e.clientY;
+origX=parseFloat(el.style.left)||0;origY=parseFloat(el.style.top)||0;
+el.setPointerCapture(e.pointerId);
 });
-update();
+el.addEventListener('pointermove',e=>{
+if(!el.hasPointerCapture(e.pointerId))return;
+let scale=$('designCanvas').getBoundingClientRect().width/540;
+let x=origX+(e.clientX-startX)/scale;
+let y=origY+(e.clientY-startY)/scale;
+el.style.left=Math.max(0,Math.min(530,x))+'px';
+el.style.top=Math.max(0,Math.min(530,y))+'px';
 });
-
-update();
+}
+function changeText(){if(selected&&selected.dataset.kind==='text')selected.textContent=$('propText').value}
+function changeStyle(prop,value){if(selected&&selected.dataset.kind==='text')selected.style[prop]=value}
+function changeSize(prop,value){if(selected)selected.style[prop]=Math.max(15,Number(value))+'px'}
+function changeBackground(value){$('designCanvas').style.background=value}
+function deleteElement(){if(selected){selected.remove();selected=null;selectElement(null)}}
+function duplicateElement(){
+if(!selected)return;
+let copy=selected.cloneNode(true);
+copy.style.left=(parseFloat(selected.style.left)+20)+'px';
+copy.style.top=(parseFloat(selected.style.top)+20)+'px';
+$('designCanvas').appendChild(copy);enableDrag(copy);selectElement(copy);
+}
+function bringForward(){if(selected)$('designCanvas').appendChild(selected)}
+function sendBackward(){if(selected)$('designCanvas').insertBefore(selected,$('designCanvas').firstChild)}
+function clearCanvas(){if(!confirm('Clear your current design?'))return;$('designCanvas').innerHTML='';selectElement(null)}
+function useTemplate(type){
+clearCanvas();
+let c=$('designCanvas');
+const configs={
+blackgold:{bg:'#111111',a:'#c6a15b',title:'YOUR BRAND',sub:'CREATIVE DESIGN STUDIO',bottom:'MAKE YOUR IDEAS STAND OUT'},
+goldwhite:{bg:'#f5efdf',a:'#27221a',title:'DESIGN WITH PURPOSE',sub:'CREATIVE THINKING · BOLD IDEAS',bottom:'YOUR BRAND / YOUR STORY'},
+modern:{bg:'#27313d',a:'#ffffff',title:'THINK DIFFERENT',sub:'MODERN CREATIVE STUDIO',bottom:'INSPIRE. CREATE. REPEAT.'},
+pink:{bg:'#482b43',a:'#f4c5d8',title:'SPECIAL MOMENTS',sub:'A LITTLE MORE BEAUTY',bottom:'MADE WITH CREATIVITY'}
+};
+let x=configs[type];c.style.background=x.bg;
+makeText(x.title,47,x.a,45,170);
+makeText(x.sub,20,x.a,48,270);
+makeText(x.bottom,16,x.a,48,440);
+$('bgColor').value=rgbToHex(x.bg)||'#111111';
+}
+async function downloadPNG(){
+let canvas=$('designCanvas');
+if(!window.html2canvas){alert('Export library did not load. Check your internet connection.');return}
+if(selected)selected.classList.remove('selected');
+try{
+let image=await html2canvas(canvas,{scale:2,backgroundColor:null,useCORS:true});
+let link=document.createElement('a');link.download='F-Graphics-Design.png';link.href=image.toDataURL('image/png');link.click();
+}catch(e){alert('Export failed. Please try again.')}
+if(selected)selected.classList.add('selected');
+}
+function updatePortfolio(){
+$('pvName').textContent=$('pName').value;
+$('pvRole').textContent=$('pRole').value.toUpperCase();
+$('pvAbout').textContent=$('pAbout').value;
+$('pvAbout2').textContent=$('pAbout').value;
+$('pvSkills').innerHTML='';
+$('pSkills').value.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{
+let s=document.createElement('span');s.textContent=x;$('pvSkills').appendChild(s);
+});
+$('pvProjects').innerHTML='';
+$('pProjects').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{
+let d=document.createElement('div');d.textContent=x;$('pvProjects').appendChild(d);
+});
+$('pvContact').textContent='Email: '+$('pEmail').value+' | WhatsApp: '+$('pPhone').value+' | Location: '+$('pLocation').value;
+}
+makeText('YOUR BRAND',48,'#d6b36b',55,160);
+makeText('CREATIVE DESIGN STUDIO',21,'#ffffff',55,255);
+makeText('MAKE YOUR IDEAS STAND OUT',16,'#d6b36b',55,430);
+updatePortfolio();
 </script>
 </body>
 </html>
