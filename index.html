@@ -3,93 +3,109 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F Graphics — Design Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F Graphics — Premium Design Studio</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-:root{--gold:#c6a15b;--dark:#151515;--bg:#eeeeef}
+:root{--gold:#c6a15b;--dark:#171717;--bg:#eee}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#222}
-header{height:68px;background:#151515;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:3px solid var(--gold)}
-.brand{font-size:21px;font-weight:900;letter-spacing:2px}
-.brand span{color:var(--gold)}
-header small{color:#bbb}
-nav{display:flex;gap:8px;background:#222;padding:10px 20px}
-nav button{background:transparent;color:#ddd}
-nav button.active{background:var(--gold);color:#111}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#222}
+header{background:#171717;color:white;padding:19px 4%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}
+header small{color:#aaa;font-size:11px}
+nav{background:#222;padding:10px 4%;display:flex;gap:10px;flex-wrap:wrap}
 button{border:0;padding:10px 14px;border-radius:7px;font-weight:bold;cursor:pointer}
-button:hover{filter:brightness(.92)}
-.primary{background:var(--gold);color:#171717}
-.dark{background:#222;color:white}
-.light{background:#eee;color:#222}
-.app{display:grid;grid-template-columns:255px minmax(300px,1fr) 255px;gap:15px;padding:16px;max-width:1600px;margin:auto}
+button:hover{filter:brightness(.9)}
+nav button{background:#333;color:white}
+nav button.active,.gold{background:var(--gold);color:#171717}
+.dark{background:#222;color:white}.light{background:#eee;color:#222}
+.page{display:none}.page.active{display:block}
+.app{max-width:1600px;margin:auto;padding:16px;display:grid;grid-template-columns:245px minmax(300px,1fr) 245px;gap:14px}
 .panel{background:white;border-radius:12px;padding:16px;box-shadow:0 3px 15px #0000000c;height:max-content}
-.panel h3{margin:0 0 12px;font-size:15px}
+.panel h3{font-size:15px;margin:0 0 12px}
 .panel p,.hint{font-size:11px;color:#777;line-height:1.5}
+label{display:block;font-size:11px;font-weight:bold;margin:12px 0 5px;color:#555}
+input,textarea,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:7px;font:13px Arial;background:white}
+textarea{min-height:65px;resize:vertical}
+input[type=color]{height:36px;padding:3px}
 .templates{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.template{padding:7px;background:#f3f3f3;border:1px solid #ddd;border-radius:8px;text-align:center}
-.template .thumb{height:83px;border-radius:5px;margin-bottom:6px;display:grid;place-items:center;color:#d6b36b;font-weight:bold;font-size:11px;letter-spacing:1px}
+.template{background:#f5f5f5;border:1px solid #ddd;padding:7px;text-align:center}
+.template .thumb{height:78px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:6px}
 .template b{font-size:11px}
-.blackgold{background:linear-gradient(135deg,#111,#4c3a1e)}
-.goldwhite{background:linear-gradient(135deg,#eee4cc,#fff)}
-.modern{background:linear-gradient(135deg,#27313d,#718398)}
-.pink{background:linear-gradient(135deg,#482b43,#c887a8)}
-label{display:block;font-size:11px;font-weight:bold;margin:13px 0 5px;color:#555}
-input,textarea,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:7px;background:white;font:13px Arial}
-input[type=color]{height:38px;padding:3px}
-input[type=file]{font-size:11px}
-textarea{resize:vertical;min-height:65px}
-.toolbtn{width:100%;text-align:left;background:#f3f3f3;margin:4px 0;color:#222}
-.workspace{background:#d8d8d8;border-radius:12px;padding:18px;min-width:0}
-.worktop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.worktop strong{font-size:13px}
-.canvas-area{width:100%;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px}
-#designCanvas{width:540px;height:540px;position:relative;flex:none;background:#111;overflow:hidden;box-shadow:0 5px 25px #0004;transform-origin:top center}
-.design-element{position:absolute;cursor:move;user-select:none;touch-action:none;white-space:pre-wrap;min-width:20px;min-height:15px}
-.design-element.selected{outline:2px solid #3986ff;outline-offset:3px}
-.design-element img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.t1{background:linear-gradient(135deg,#111,#71562b);color:#e4c477}
+.t2{background:#fff;color:#333;border:1px solid #ddd}
+.t3{background:linear-gradient(135deg,#253c50,#829bb2);color:white}
+.t4{background:linear-gradient(135deg,#432b43,#c68bab);color:white}
+.t5{background:#e9e0d1;color:#443a2c}
+.t6{background:#182b26;color:#d7c58d}
+.t7{background:linear-gradient(135deg,#222,#555);color:white}
+.t8{background:linear-gradient(135deg,#c8a56a,#f2e4c7);color:#282015}
+.toolbtn{width:100%;text-align:left;background:#f1f1f1;margin:4px 0}
+.workspace{background:#d8d8d8;border-radius:12px;padding:15px;min-width:0}
+.worktop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.worktop strong{font-size:12px}
+.canvas-area{overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px}
+#designCanvas{width:540px;height:540px;position:relative;flex:none;background:#111;overflow:hidden;box-shadow:0 5px 25px #0004}
+.design-element{position:absolute;cursor:move;user-select:none;touch-action:none;white-space:pre-wrap;min-width:20px}
+.design-element.selected{outline:2px solid #2684ff;outline-offset:2px}
+.design-element img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .element-text{padding:3px;line-height:1.15}
-.rightpanel input,.rightpanel select{margin-bottom:2px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
-.status{font-size:11px;color:#777;margin-top:12px}
-.section{display:none}
-.section.active{display:block}
-.portfolio-layout{max-width:1100px;margin:20px auto;padding:18px;display:grid;grid-template-columns:300px 1fr;gap:15px}
-.portfolio-preview{background:white;min-height:650px;box-shadow:0 3px 20px #0002}
-.p-hero{background:#171717;color:white;padding:45px;border-bottom:5px solid var(--gold)}
-.p-hero h1{font-size:35px;margin:15px 0}
-.p-content{padding:30px 45px}
-.p-content h3{border-bottom:2px solid var(--gold);padding-bottom:8px}
+.status{font-size:11px;color:#777;margin-top:10px}
+.rightpanel input,.rightpanel select{margin-bottom:2px}
+.portfolio-layout{max-width:1450px;margin:20px auto;padding:15px;display:grid;grid-template-columns:300px minmax(300px,1fr);gap:15px}
+.portfolio-preview{background:white;min-height:700px;box-shadow:0 3px 20px #0002;max-width:850px;width:100%;margin:auto}
+.p-hero{padding:48px 8%;background:#171717;color:white;border-bottom:5px solid var(--gold)}
+.p-hero .kicker{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
+.p-hero h1{font-size:38px;margin:17px 0 8px}
+.p-hero .role{color:#d7c69f;letter-spacing:1px}
+.p-hero p{color:#ddd;max-width:600px}
+.p-content{padding:30px 8%}
+.p-content h3{font-size:14px;letter-spacing:2px;border-bottom:1px solid #ddd;padding-bottom:10px;margin-top:26px}
+.p-content h3:after{content:"";display:block;width:45px;border-bottom:3px solid var(--gold);margin-top:8px}
 .p-skills{display:flex;flex-wrap:wrap;gap:8px}
-.p-skills span{background:#f2ead9;padding:7px 12px;border-radius:20px;font-size:12px}
-.p-projects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.p-projects div{background:#eee;padding:18px;min-height:90px}
+.p-skills span{background:#f2ead9;padding:7px 11px;border-radius:20px;font-size:12px}
+.p-projects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p-project{border:1px solid #e4e0d7;overflow:hidden;border-radius:6px;break-inside:avoid}
+.p-project img{width:100%;height:130px;object-fit:cover;display:block}
+.p-project div{padding:12px;font-size:13px;font-weight:bold}
+.p-contact{background:#f4f1e9;padding:15px;border-left:3px solid var(--gold);font-size:13px;overflow-wrap:anywhere}
+.p-footer{background:#171717;color:#aaa;padding:16px 8%;font-size:10px;letter-spacing:2px}
+.upload-preview{font-size:11px;color:#777}
 footer{text-align:center;padding:20px;color:#888;font-size:11px}
 @media(max-width:1000px){.app{grid-template-columns:220px 1fr}.rightpanel{grid-column:1/-1}.rightpanel .properties{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}
-@media(max-width:650px){header{padding:0 12px}.app{grid-template-columns:1fr;padding:8px}.workspace{order:0}.panel{order:1}.rightpanel{order:2}.portfolio-layout{grid-template-columns:1fr;padding:8px}.p-hero,.p-content{padding:25px}}
-@media print{body *{visibility:hidden!important}#designCanvas,#designCanvas *{visibility:visible!important}#designCanvas{position:absolute;left:0;top:0;width:100vw;height:100vw;transform:none!important;box-shadow:none}}
+@media(max-width:650px){header{padding:15px}.app{grid-template-columns:1fr;padding:8px}.portfolio-layout{grid-template-columns:1fr;padding:8px}.p-hero h1{font-size:30px}.p-hero,.p-content{padding:25px}}
+@media print{
+body *{visibility:hidden!important}
+#designCanvas,#designCanvas *,.portfolio-preview,.portfolio-preview *{visibility:visible!important}
+#designCanvas{position:absolute;left:0;top:0;box-shadow:none}
+.portfolio-preview{position:absolute;left:0;top:0;width:100%;box-shadow:none}
+@page{margin:10mm}
+}
 </style>
 </head>
 <body>
 <header>
-<div><div class="brand">F <span>GRAPHICS</span></div><small>DESIGN STUDIO · PROFESSIONAL EDITION</small></div>
-<small>CREATIVE TOOLS</small>
+<div><div class="brand">F <span>GRAPHICS</span></div><small>DESIGN STUDIO · PREMIUM EDITION</small></div>
+<small>PROFESSIONAL CREATIVE PLATFORM</small>
 </header>
+
 <nav>
-<button class="active" id="studioTab" onclick="showSection('studio')">Design Studio</button>
-<button id="portfolioTab" onclick="showSection('portfolio')">Portfolio Maker</button>
+<button class="active" id="navStudio" onclick="showPage('studio')">Design Studio</button>
+<button id="navPortfolio" onclick="showPage('portfolio')">Portfolio Maker</button>
 </nav>
 
-<section id="studio" class="section active">
+<!-- DESIGN STUDIO -->
+<section id="studio" class="page active">
 <div class="app">
 <aside class="panel">
 <h3>Design Templates</h3>
-<p>Choose a template to start creating.</p>
+<p>Select a template to start designing.</p>
 <div class="templates">
-<button class="template" onclick="useTemplate('blackgold')"><div class="thumb blackgold">LUXURY</div><b>Luxury Gold</b></button>
-<button class="template" onclick="useTemplate('goldwhite')"><div class="thumb goldwhite">STUDIO</div><b>Minimal</b></button>
-<button class="template" onclick="useTemplate('modern')"><div class="thumb modern">CREATIVE</div><b>Modern</b></button>
-<button class="template" onclick="useTemplate('pink')"><div class="thumb pink">SPECIAL</div><b>Elegant</b></button>
+<button class="template" onclick="useDesign('t1')"><div class="thumb t1">LUXURY</div><b>Luxury Gold</b></button>
+<button class="template" onclick="useDesign('t2')"><div class="thumb t2">MINIMAL</div><b>Minimal</b></button>
+<button class="template" onclick="useDesign('t3')"><div class="thumb t3">MODERN</div><b>Modern</b></button>
+<button class="template" onclick="useDesign('t4')"><div class="thumb t4">ELEGANT</div><b>Elegant</b></button>
 </div>
 <hr style="border:0;border-top:1px solid #eee;margin:17px 0">
 <h3>Add Elements</h3>
@@ -97,51 +113,40 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
 <button class="toolbtn" onclick="addSubtitle()">＋ Add Subtitle</button>
 <button class="toolbtn" onclick="$('imageUpload').click()">＋ Add Image</button>
 <input type="file" id="imageUpload" accept="image/*" hidden onchange="addImage(event)">
-<button class="toolbtn" onclick="addText()">＋ Add Text</button>
-<p class="hint">Select an element on the canvas to edit or move it. Drag elements with your mouse.</p>
+<p class="hint">Select an element on the canvas to edit it. Drag elements with your mouse.</p>
 </aside>
 
 <main class="workspace">
 <div class="worktop">
 <strong>DESIGN CANVAS · 1080 × 1080</strong>
-<div>
-<button class="light" onclick="clearCanvas()">Clear</button>
-<button class="primary" onclick="downloadPNG()">Download PNG</button>
+<button class="light" onclick="clearCanvas()">Clear Design</button>
 </div>
-</div>
-<div class="canvas-area">
-<div id="designCanvas"></div>
-</div>
+<div class="canvas-area"><div id="designCanvas"></div></div>
 <div class="worktop">
-<span class="hint">Tip: Select an element and drag it to reposition.</span>
-<button class="dark" onclick="window.print()">Export PDF</button>
+<span class="hint">Move, edit and customize your design.</span>
+<div><button class="dark" onclick="window.print()">Export PDF</button>
+<button class="gold" onclick="downloadPNG()">Download PNG</button></div>
 </div>
 </main>
 
 <aside class="panel rightpanel">
 <h3>Element Properties</h3>
 <div class="properties">
-<label>Text Content</label>
-<textarea id="propText" placeholder="Select a text element" oninput="changeText()"></textarea>
+<label>Text Content</label><textarea id="propText" placeholder="Select a text element" oninput="changeText()"></textarea>
 <label>Font Family</label>
 <select id="propFont" onchange="changeStyle('fontFamily',this.value)">
 <option>Arial</option><option>Georgia</option><option>Verdana</option><option>Tahoma</option><option>Times New Roman</option>
 </select>
-<label>Font Size</label>
-<input id="propSize" type="number" min="8" max="200" value="40" onchange="changeStyle('fontSize',this.value+'px')">
-<label>Text Color</label>
-<input id="propColor" type="color" value="#ffffff" oninput="changeStyle('color',this.value)">
-<label>Background Color</label>
-<input id="bgColor" type="color" value="#111111" onchange="changeBackground(this.value)">
-<label>Element Width</label>
-<input id="propWidth" type="number" min="20" max="1080" value="300" onchange="changeSize('width',this.value)">
-<label>Element Height</label>
-<input id="propHeight" type="number" min="15" max="1080" value="80" onchange="changeSize('height',this.value)">
+<label>Font Size</label><input id="propSize" type="number" min="8" max="200" value="40" onchange="changeStyle('fontSize',this.value+'px')">
+<label>Text Color</label><input id="propColor" type="color" value="#ffffff" oninput="changeStyle('color',this.value)">
+<label>Background Color</label><input id="bgColor" type="color" value="#111111" onchange="changeBackground(this.value)">
+<label>Element Width</label><input id="propWidth" type="number" min="20" max="1080" value="300" onchange="changeSize('width',this.value)">
+<label>Element Height</label><input id="propHeight" type="number" min="15" max="1080" value="80" onchange="changeSize('height',this.value)">
 </div>
 <div class="actions">
+<button class="light" onclick="duplicateElement()">Duplicate</button>
 <button class="light" onclick="bringForward()">Bring Forward</button>
 <button class="light" onclick="sendBackward()">Send Back</button>
-<button class="light" onclick="duplicateElement()">Duplicate</button>
 <button class="dark" onclick="deleteElement()">Delete</button>
 </div>
 <div class="status" id="status">No element selected.</div>
@@ -149,31 +154,55 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
 </div>
 </section>
 
-<section id="portfolio" class="section">
+<!-- PORTFOLIO MAKER -->
+<section id="portfolio" class="page">
 <div class="portfolio-layout">
 <aside class="panel">
-<h3>Portfolio Details</h3>
+<h3>Portfolio Templates</h3>
+<p>Choose a professional portfolio style. Your details will stay the same.</p>
+<div class="templates">
+<button class="template" onclick="usePortfolioTemplate('luxury')"><div class="thumb t1">LUXURY</div><b>Luxury Gold</b></button>
+<button class="template" onclick="usePortfolioTemplate('minimal')"><div class="thumb t2">MINIMAL</div><b>Minimal White</b></button>
+<button class="template" onclick="usePortfolioTemplate('modern')"><div class="thumb t3">MODERN</div><b>Modern Blue</b></button>
+<button class="template" onclick="usePortfolioTemplate('elegant')"><div class="thumb t4">ELEGANT</div><b>Elegant Pink</b></button>
+<button class="template" onclick="usePortfolioTemplate('classic')"><div class="thumb t5">CLASSIC</div><b>Classic Beige</b></button>
+<button class="template" onclick="usePortfolioTemplate('nature')"><div class="thumb t6">NATURE</div><b>Forest Green</b></button>
+<button class="template" onclick="usePortfolioTemplate('dark')"><div class="thumb t7">DARK</div><b>Dark Professional</b></button>
+<button class="template" onclick="usePortfolioTemplate('gold')"><div class="thumb t8">GOLD</div><b>Golden Minimal</b></button>
+</div>
+<hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+<h3>Your Information</h3>
 <label>Full Name</label><input id="pName" value="Your Name" oninput="updatePortfolio()">
 <label>Professional Title</label><input id="pRole" value="Graphic Designer" oninput="updatePortfolio()">
 <label>About Me</label><textarea id="pAbout" oninput="updatePortfolio()">I create thoughtful visual identities and engaging designs that help brands communicate clearly.</textarea>
-<label>Skills</label><input id="pSkills" value="Logo Design, Branding, Photoshop, Illustrator" oninput="updatePortfolio()">
-<label>Project Names</label><textarea id="pProjects" oninput="updatePortfolio()">Brand Identity
+<label>Skills (comma separated)</label><input id="pSkills" value="Logo Design, Branding, Photoshop, Illustrator" oninput="updatePortfolio()">
+<label>Project Names (one per line)</label><textarea id="pProjects" oninput="updatePortfolio()">Brand Identity
 Social Media Design
 Logo Design
 Photo Editing</textarea>
+<label>Upload Project Images</label><input type="file" id="pImages" accept="image/*" multiple onchange="updatePortfolioImages(event)">
+<div class="upload-preview">Up to 4 project images.</div>
 <label>Email</label><input id="pEmail" value="your@email.com" oninput="updatePortfolio()">
 <label>WhatsApp</label><input id="pPhone" value="+92 3XX XXXXXXX" oninput="updatePortfolio()">
 <label>Location</label><input id="pLocation" value="Pakistan" oninput="updatePortfolio()">
-<button class="primary" style="width:100%;margin-top:15px" onclick="window.print()">Export Portfolio PDF</button>
+<button class="gold" style="width:100%;margin-top:15px" onclick="window.print()">Export Portfolio PDF</button>
+<button class="dark" style="width:100%;margin-top:8px" onclick="downloadPortfolioPNG()">Download Portfolio PNG</button>
 </aside>
+
 <article class="portfolio-preview" id="portfolioPreview">
-<div class="p-hero"><div style="color:#c6a15b;letter-spacing:3px;font-size:11px">CREATIVE PORTFOLIO</div><h1 id="pvName">Your Name</h1><div id="pvRole">GRAPHIC DESIGNER</div><p id="pvAbout"></p></div>
-<div class="p-content">
+<div class="p-hero" id="pHero">
+<div class="kicker">CREATIVE PORTFOLIO</div>
+<h1 id="pvName">Your Name</h1>
+<div class="role" id="pvRole">GRAPHIC DESIGNER</div>
+<p id="pvAbout"></p>
+</div>
+<div class="p-content" id="pContent">
 <h3>ABOUT ME</h3><p id="pvAbout2"></p>
 <h3>SKILLS</h3><div class="p-skills" id="pvSkills"></div>
 <h3>SELECTED PROJECTS</h3><div class="p-projects" id="pvProjects"></div>
-<h3>CONTACT</h3><p id="pvContact"></p>
+<h3>CONTACT</h3><div class="p-contact" id="pvContact"></div>
 </div>
+<div class="p-footer">F GRAPHICS — DESIGN STUDIO · CREATIVITY WITH PURPOSE</div>
 </article>
 </div>
 </section>
@@ -182,134 +211,165 @@ Photo Editing</textarea>
 <script>
 const $=id=>document.getElementById(id);
 let selected=null;
-let elementCount=0;
+let portfolioImages=[];
 
-function showSection(name){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-$(name).classList.add('active');
-$('studioTab').classList.toggle('active',name==='studio');
-$('portfolioTab').classList.toggle('active',name==='portfolio');
+function showPage(page){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+$(page).classList.add('active');
+$('navStudio').classList.toggle('active',page==='studio');
+$('navPortfolio').classList.toggle('active',page==='portfolio');
 }
 
-function selectElement(el){
-if(selected)selected.classList.remove('selected');
-selected=el;
-if(!el){$('status').textContent='No element selected.';return}
-el.classList.add('selected');
-const isText=el.dataset.kind==='text';
-$('propText').disabled=!isText;
-$('propText').value=isText?el.textContent:'';
-$('propFont').value=el.style.fontFamily.replaceAll('"','')||'Arial';
-$('propSize').value=parseInt(el.style.fontSize)||40;
-$('propColor').value=rgbToHex(el.style.color)||'#ffffff';
-$('propWidth').value=parseInt(el.style.width)||300;
-$('propHeight').value=parseInt(el.style.height)||80;
-$('status').textContent=isText?'Text element selected.':'Image element selected.';
-}
-function rgbToHex(color){
-if(!color)return null;
-let m=color.match(/\d+/g);if(!m||m.length<3)return null;
-return '#'+m.slice(0,3).map(x=>Number(x).toString(16).padStart(2,'0')).join('');
-}
 function makeText(text,size,color,left,top){
 let el=document.createElement('div');
 el.className='design-element element-text';
-el.dataset.kind='text';
-el.textContent=text;
-el.style.cssText=`left:${left}px;top:${top}px;font-size:${size}px;color:${color};font-weight:700;font-family:Arial;width:420px;`;
-$('designCanvas').appendChild(el);
-enableDrag(el);selectElement(el);elementCount++;
-return el;
+el.dataset.kind='text';el.textContent=text;
+el.style.cssText=`left:${left}px;top:${top}px;font-size:${size}px;color:${color};font-weight:700;font-family:Arial;width:420px`;
+$('designCanvas').appendChild(el);enableDrag(el);selectElement(el);return el;
 }
-function addText(){makeText('Your Heading',52,'#ffffff',55,100)}
-function addSubtitle(){makeText('Add your message here',25,'#d8b66e',55,220)}
+function addText(){makeText('YOUR HEADING',48,'#ffffff',50,100)}
+function addSubtitle(){makeText('Add your message here',23,'#d6b36b',50,220)}
 function addImage(event){
 let file=event.target.files[0];if(!file)return;
-let url=URL.createObjectURL(file);
-let el=document.createElement('div');
-el.className='design-element';
-el.dataset.kind='image';
-el.style.cssText='left:100px;top:330px;width:300px;height:190px;';
-let img=document.createElement('img');img.src=url;el.appendChild(img);
-$('designCanvas').appendChild(el);enableDrag(el);selectElement(el);
-event.target.value='';
+let el=document.createElement('div');el.className='design-element';el.dataset.kind='image';
+el.style.cssText='left:100px;top:300px;width:300px;height:190px';
+let img=document.createElement('img');img.src=URL.createObjectURL(file);el.appendChild(img);
+$('designCanvas').appendChild(el);enableDrag(el);selectElement(el);event.target.value='';
 }
 function enableDrag(el){
-let startX,startY,origX,origY;
+let sx,sy,ox,oy;
 el.addEventListener('pointerdown',e=>{
-e.preventDefault();selectElement(el);
-startX=e.clientX;startY=e.clientY;
-origX=parseFloat(el.style.left)||0;origY=parseFloat(el.style.top)||0;
+e.preventDefault();selectElement(el);sx=e.clientX;sy=e.clientY;
+ox=parseFloat(el.style.left)||0;oy=parseFloat(el.style.top)||0;
 el.setPointerCapture(e.pointerId);
 });
 el.addEventListener('pointermove',e=>{
 if(!el.hasPointerCapture(e.pointerId))return;
 let scale=$('designCanvas').getBoundingClientRect().width/540;
-let x=origX+(e.clientX-startX)/scale;
-let y=origY+(e.clientY-startY)/scale;
-el.style.left=Math.max(0,Math.min(530,x))+'px';
-el.style.top=Math.max(0,Math.min(530,y))+'px';
+el.style.left=Math.max(0,Math.min(530,ox+(e.clientX-sx)/scale))+'px';
+el.style.top=Math.max(0,Math.min(530,oy+(e.clientY-sy)/scale))+'px';
 });
 }
+function selectElement(el){
+if(selected)selected.classList.remove('selected');selected=el;
+if(!el){$('status').textContent='No element selected.';return}
+el.classList.add('selected');
+let isText=el.dataset.kind==='text';
+$('propText').disabled=!isText;$('propText').value=isText?el.textContent:'';
+$('propFont').value=el.style.fontFamily.replaceAll('"','')||'Arial';
+$('propSize').value=parseInt(el.style.fontSize)||40;
+$('propColor').value=toHex(el.style.color)||'#ffffff';
+$('propWidth').value=parseInt(el.style.width)||300;
+$('propHeight').value=parseInt(el.style.height)||80;
+$('status').textContent=isText?'Text element selected.':'Image element selected.';
+}
+function toHex(c){
+if(!c)return null;let m=c.match(/\d+/g);if(!m||m.length<3)return null;
+return '#'+m.slice(0,3).map(x=>Number(x).toString(16).padStart(2,'0')).join('');
+}
 function changeText(){if(selected&&selected.dataset.kind==='text')selected.textContent=$('propText').value}
-function changeStyle(prop,value){if(selected&&selected.dataset.kind==='text')selected.style[prop]=value}
-function changeSize(prop,value){if(selected)selected.style[prop]=Math.max(15,Number(value))+'px'}
-function changeBackground(value){$('designCanvas').style.background=value}
-function deleteElement(){if(selected){selected.remove();selected=null;selectElement(null)}}
+function changeStyle(p,v){if(selected&&selected.dataset.kind==='text')selected.style[p]=v}
+function changeSize(p,v){if(selected)selected.style[p]=Math.max(15,Number(v))+'px'}
+function changeBackground(v){$('designCanvas').style.background=v}
+function deleteElement(){if(selected){selected.remove();selectElement(null)}}
 function duplicateElement(){
-if(!selected)return;
-let copy=selected.cloneNode(true);
-copy.style.left=(parseFloat(selected.style.left)+20)+'px';
-copy.style.top=(parseFloat(selected.style.top)+20)+'px';
-$('designCanvas').appendChild(copy);enableDrag(copy);selectElement(copy);
+if(!selected)return;let c=selected.cloneNode(true);
+c.style.left=(parseFloat(selected.style.left)+20)+'px';
+c.style.top=(parseFloat(selected.style.top)+20)+'px';
+$('designCanvas').appendChild(c);enableDrag(c);selectElement(c);
 }
 function bringForward(){if(selected)$('designCanvas').appendChild(selected)}
 function sendBackward(){if(selected)$('designCanvas').insertBefore(selected,$('designCanvas').firstChild)}
 function clearCanvas(){if(!confirm('Clear your current design?'))return;$('designCanvas').innerHTML='';selectElement(null)}
-function useTemplate(type){
+function useDesign(type){
 clearCanvas();
-let c=$('designCanvas');
-const configs={
-blackgold:{bg:'#111111',a:'#c6a15b',title:'YOUR BRAND',sub:'CREATIVE DESIGN STUDIO',bottom:'MAKE YOUR IDEAS STAND OUT'},
-goldwhite:{bg:'#f5efdf',a:'#27221a',title:'DESIGN WITH PURPOSE',sub:'CREATIVE THINKING · BOLD IDEAS',bottom:'YOUR BRAND / YOUR STORY'},
-modern:{bg:'#27313d',a:'#ffffff',title:'THINK DIFFERENT',sub:'MODERN CREATIVE STUDIO',bottom:'INSPIRE. CREATE. REPEAT.'},
-pink:{bg:'#482b43',a:'#f4c5d8',title:'SPECIAL MOMENTS',sub:'A LITTLE MORE BEAUTY',bottom:'MADE WITH CREATIVITY'}
-};
-let x=configs[type];c.style.background=x.bg;
-makeText(x.title,47,x.a,45,170);
-makeText(x.sub,20,x.a,48,270);
-makeText(x.bottom,16,x.a,48,440);
-$('bgColor').value=rgbToHex(x.bg)||'#111111';
+let data={
+t1:['#111111','#d6b36b','YOUR BRAND','CREATIVE DESIGN STUDIO','MAKE YOUR IDEAS STAND OUT'],
+t2:['#f5f1e8','#28231d','DESIGN WITH PURPOSE','CREATIVE THINKING · BOLD IDEAS','YOUR BRAND / YOUR STORY'],
+t3:['#273c50','#ffffff','THINK DIFFERENT','MODERN CREATIVE STUDIO','INSPIRE. CREATE. REPEAT.'],
+t4:['#482b43','#f4c5d8','SPECIAL MOMENTS','A LITTLE MORE BEAUTY','MADE WITH CREATIVITY']
+}[type];
+$('designCanvas').style.background=data[0];
+$('bgColor').value=toHex(data[0]);
+makeText(data[2],47,data[1],45,165);
+makeText(data[3],20,data[1],48,260);
+makeText(data[4],16,data[1],48,430);
 }
 async function downloadPNG(){
+if(!window.html2canvas){alert('Please check your internet connection and try again.');return}
 let canvas=$('designCanvas');
-if(!window.html2canvas){alert('Export library did not load. Check your internet connection.');return}
 if(selected)selected.classList.remove('selected');
 try{
-let image=await html2canvas(canvas,{scale:2,backgroundColor:null,useCORS:true});
-let link=document.createElement('a');link.download='F-Graphics-Design.png';link.href=image.toDataURL('image/png');link.click();
-}catch(e){alert('Export failed. Please try again.')}
+let result=await html2canvas(canvas,{scale:2,backgroundColor:null});
+let a=document.createElement('a');a.download='F-Graphics-Design.png';a.href=result.toDataURL('image/png');a.click();
+}catch(e){alert('PNG export failed. Please try again.')}
 if(selected)selected.classList.add('selected');
 }
+
+// PORTFOLIO TEMPLATES
+const portfolioStyles={
+luxury:{bg:'#171717',text:'#ffffff',accent:'#c6a15b',body:'#ffffff',chip:'#f2ead9',footer:'#171717'},
+minimal:{bg:'#ffffff',text:'#222222',accent:'#777777',body:'#222222',chip:'#eeeeee',footer:'#eeeeee'},
+modern:{bg:'#273c50',text:'#ffffff',accent:'#9cc6e5',body:'#222222',chip:'#e4edf4',footer:'#273c50'},
+elegant:{bg:'#482b43',text:'#ffffff',accent:'#e7b4d0',body:'#333333',chip:'#f6e4ed',footer:'#482b43'},
+classic:{bg:'#e9e0d1',text:'#443a2c',accent:'#92754c',body:'#40382e',chip:'#eee4d3',footer:'#443a2c'},
+nature:{bg:'#182b26',text:'#ffffff',accent:'#d7c58d',body:'#263c32',chip:'#e4eadf',footer:'#182b26'},
+dark:{bg:'#242424',text:'#ffffff',accent:'#c6a15b',body:'#222222',chip:'#eaeaea',footer:'#242424'},
+gold:{bg:'#c8a56a',text:'#282015',accent:'#fff2d3',body:'#3b3020',chip:'#f6e8c9',footer:'#282015'}
+};
+function usePortfolioTemplate(name){
+let s=portfolioStyles[name];
+$('pHero').style.background=s.bg;
+$('pHero').style.color=s.text;
+$('pHero').style.borderColor=s.accent;
+$('pHero').querySelector('.kicker').style.color=s.accent;
+$('pvRole').style.color=s.accent;
+$('pContent').style.color=s.body;
+document.querySelectorAll('.p-content h3').forEach(h=>h.style.borderColor=s.accent);
+document.querySelectorAll('.p-content h3').forEach(h=>h.style.color=s.body);
+document.querySelectorAll('.p-skills span').forEach(x=>{x.style.background=s.chip;x.style.color=s.body});
+$('pContact').style.borderColor=s.accent;
+$('pContact').style.background=s.chip;
+$('pFooter').style.background=s.footer;
+$('pFooter').style.color=s.text;
+updatePortfolio();
+}
 function updatePortfolio(){
-$('pvName').textContent=$('pName').value;
-$('pvRole').textContent=$('pRole').value.toUpperCase();
+$('pvName').textContent=$('pName').value||'Your Name';
+$('pvRole').textContent=($('pRole').value||'Graphic Designer').toUpperCase();
 $('pvAbout').textContent=$('pAbout').value;
 $('pvAbout2').textContent=$('pAbout').value;
 $('pvSkills').innerHTML='';
 $('pSkills').value.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{
-let s=document.createElement('span');s.textContent=x;$('pvSkills').appendChild(s);
+let span=document.createElement('span');span.textContent=x;$('pvSkills').appendChild(span);
 });
 $('pvProjects').innerHTML='';
-$('pProjects').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{
-let d=document.createElement('div');d.textContent=x;$('pvProjects').appendChild(d);
+$('pProjects').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach((x,i)=>{
+let card=document.createElement('div');card.className='p-project';
+if(portfolioImages[i]){
+let img=document.createElement('img');img.src=portfolioImages[i];card.appendChild(img);
+}
+let title=document.createElement('div');title.textContent=x;card.appendChild(title);
+$('pvProjects').appendChild(card);
 });
 $('pvContact').textContent='Email: '+$('pEmail').value+' | WhatsApp: '+$('pPhone').value+' | Location: '+$('pLocation').value;
+}
+function updatePortfolioImages(event){
+portfolioImages=[...event.target.files].slice(0,4).map(f=>URL.createObjectURL(f));
+updatePortfolio();
+}
+async function downloadPortfolioPNG(){
+if(!window.html2canvas){alert('Please check your internet connection and try again.');return}
+try{
+let result=await html2canvas($('portfolioPreview'),{scale:2,useCORS:true});
+let a=document.createElement('a');a.download='F-Graphics-Portfolio.png';a.href=result.toDataURL('image/png');a.click();
+}catch(e){alert('Export failed. Please try again.')}
 }
 makeText('YOUR BRAND',48,'#d6b36b',55,160);
 makeText('CREATIVE DESIGN STUDIO',21,'#ffffff',55,255);
 makeText('MAKE YOUR IDEAS STAND OUT',16,'#d6b36b',55,430);
 updatePortfolio();
+usePortfolioTemplate('luxury');
 </script>
 </body>
 </html>
